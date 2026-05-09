@@ -12,8 +12,8 @@ using SistemaGestionAcademias.Data;
 namespace SistemaGestionAcademias.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260112194208_ModuloConfiguracion")]
-    partial class ModuloConfiguracion
+    [Migration("20260509171612_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -254,11 +254,23 @@ namespace SistemaGestionAcademias.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("DiasSemana")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("FechaFin")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("FechaInicio")
                         .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan?>("HoraFin")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("HoraInicio")
+                        .HasColumnType("time");
+
+                    b.Property<string>("ImagenUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("InstructorId")
                         .HasColumnType("int");
@@ -273,6 +285,9 @@ namespace SistemaGestionAcademias.Migrations
 
                     b.Property<string>("Silabus")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TotalHoras")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -322,6 +337,70 @@ namespace SistemaGestionAcademias.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Alumnos");
+                });
+
+            modelBuilder.Entity("SistemaGestionAcademias.Models.Asistencia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AlumnoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Observacion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SesionClaseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlumnoId");
+
+                    b.HasIndex("SesionClaseId");
+
+                    b.ToTable("Asistencias");
+                });
+
+            modelBuilder.Entity("SistemaGestionAcademias.Models.CajaDiaria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("MontoFinalCalculado")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<decimal>("MontoFinalReal")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<decimal>("MontoInicial")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CajasDiarias");
                 });
 
             modelBuilder.Entity("SistemaGestionAcademias.Models.Categoria", b =>
@@ -386,6 +465,33 @@ namespace SistemaGestionAcademias.Migrations
                     b.ToTable("Configuraciones");
                 });
 
+            modelBuilder.Entity("SistemaGestionAcademias.Models.Gasto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<string>("RegistradoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Gastos");
+                });
+
             modelBuilder.Entity("SistemaGestionAcademias.Models.Inscripcion", b =>
                 {
                     b.Property<int>("Id")
@@ -410,6 +516,10 @@ namespace SistemaGestionAcademias.Migrations
 
                     b.Property<DateTime>("FechaInscripcion")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("MetodoPago")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<decimal>("MontoFinal")
                         .HasColumnType("decimal(18, 2)");
@@ -460,6 +570,33 @@ namespace SistemaGestionAcademias.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Instructores");
+                });
+
+            modelBuilder.Entity("SistemaGestionAcademias.Models.SesionClase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActividadId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("AsistenciaTomada")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TemaDelDia")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActividadId");
+
+                    b.ToTable("SesionesClase");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -532,6 +669,25 @@ namespace SistemaGestionAcademias.Migrations
                     b.Navigation("Instructor");
                 });
 
+            modelBuilder.Entity("SistemaGestionAcademias.Models.Asistencia", b =>
+                {
+                    b.HasOne("SistemaGestionAcademias.Models.Alumno", "Alumno")
+                        .WithMany()
+                        .HasForeignKey("AlumnoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaGestionAcademias.Models.SesionClase", "SesionClase")
+                        .WithMany("Asistencias")
+                        .HasForeignKey("SesionClaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Alumno");
+
+                    b.Navigation("SesionClase");
+                });
+
             modelBuilder.Entity("SistemaGestionAcademias.Models.Inscripcion", b =>
                 {
                     b.HasOne("SistemaGestionAcademias.Models.Actividad", "Actividad")
@@ -551,9 +707,22 @@ namespace SistemaGestionAcademias.Migrations
                     b.Navigation("Alumno");
                 });
 
+            modelBuilder.Entity("SistemaGestionAcademias.Models.SesionClase", b =>
+                {
+                    b.HasOne("SistemaGestionAcademias.Models.Actividad", "Actividad")
+                        .WithMany("Sesiones")
+                        .HasForeignKey("ActividadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Actividad");
+                });
+
             modelBuilder.Entity("SistemaGestionAcademias.Models.Actividad", b =>
                 {
                     b.Navigation("Inscripciones");
+
+                    b.Navigation("Sesiones");
                 });
 
             modelBuilder.Entity("SistemaGestionAcademias.Models.Alumno", b =>
@@ -564,6 +733,11 @@ namespace SistemaGestionAcademias.Migrations
             modelBuilder.Entity("SistemaGestionAcademias.Models.Instructor", b =>
                 {
                     b.Navigation("Actividades");
+                });
+
+            modelBuilder.Entity("SistemaGestionAcademias.Models.SesionClase", b =>
+                {
+                    b.Navigation("Asistencias");
                 });
 #pragma warning restore 612, 618
         }
