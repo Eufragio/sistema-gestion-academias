@@ -92,7 +92,17 @@ SistemaGestionAcademias/
 
 ## Capturas de Pantalla
 
-> *(Agregar capturas del dashboard, módulo de inscripciones y asistencia)*
+### Dashboard — KPIs y Agenda Académica
+![Dashboard](docs/screenshots/Dashboard.png)
+
+### Directorio de Alumnos
+![Alumnos](docs/screenshots/Lista%20de%20Alumnos.png)
+
+### Libro de Matrículas
+![Matriculas](docs/screenshots/Matr%C3%ADculas.png)
+
+### Arqueo de Caja
+![Caja](docs/screenshots/Caja.png)
 
 ## Licencia
 
