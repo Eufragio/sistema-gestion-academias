@@ -24,7 +24,7 @@ namespace SistemaGestionAcademias.Models
         
         [Required]
         [Display(Name = "Símbolo de Moneda")]
-        public string MonedaSimbolo { get; set; } // Ej: "$", "S/.", "€"
+        public string MonedaSimbolo { get; set; } // Ej: "L", "$", "€"
 
         [Display(Name = "Zona Horaria")]
         public string ZonaHorariaId { get; set; } // ID interno de Windows (Ej: "SA Pacific Standard Time")

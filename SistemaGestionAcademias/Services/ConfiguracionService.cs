@@ -23,7 +23,7 @@ namespace SistemaGestionAcademias.Services
                 return new Configuracion
                 {
                     NombreEmpresa = "Mi Academia",
-                    MonedaSimbolo = "$",
+                    MonedaSimbolo = "L",
                     ZonaHorariaId = TimeZoneInfo.Local.Id, // Hora del servidor por defecto
                     LogoUrl = null
                 };

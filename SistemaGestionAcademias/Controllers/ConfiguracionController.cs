@@ -30,7 +30,7 @@ namespace SistemaGestionAcademias.Controllers
                 // Si no existe, creamos uno en memoria para mostrar el formulario vacío
                 configuracion = new Configuracion 
                 { 
-                    MonedaSimbolo = "$",
+                    MonedaSimbolo = "L",
                     ZonaHorariaId = TimeZoneInfo.Local.Id
                 };
             }
